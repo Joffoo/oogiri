@@ -6,8 +6,8 @@ import sys
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageFont
 
-# IPPON GP 经典高反差配色（一主一辅，克制纯净）
-COLOR_YELLOW = (255, 217, 0)       # #FFD900 IPPON 明黄
+# 经典高反差配色（一主一辅，克制纯净）
+COLOR_YELLOW = (255, 217, 0)       # #FFD900 综艺明黄
 COLOR_YELLOW_DARK = (244, 202, 0)  # #F4CA00 极细微斜纹底纹
 COLOR_BLACK = (18, 18, 18)         # #121212 炭黑主墨
 COLOR_WHITE = (255, 255, 255)      # #FFFFFF 题板白
@@ -112,7 +112,7 @@ def fit_text(
 
 
 def draw_striped_background(img: Image.Image) -> None:
-    """绘制 IPPON 风格明黄斜纹底纹。"""
+    """绘制综艺明黄斜纹底纹。"""
     w, h = img.size
     draw = ImageDraw.Draw(img)
     draw.rectangle([0, 0, w, h], fill=COLOR_YELLOW)
@@ -393,11 +393,11 @@ def render_card(
     shadow_off = max(6, int(8 * scale))
     radius = max(6, int(8 * scale))
 
-    # 1. 顶部极简栏：左上角仅写 BOKEMON
+    # 1. 顶部极简栏：左上角写 OOGIRI
     header_h = max(60, int(74 * scale))
     draw.rectangle([0, 0, w, header_h], fill=COLOR_BLACK)
     brand_font = load_font(max(22, int(30 * scale)))
-    brand_text = "BOKEMON"
+    brand_text = "OOGIRI"
     b_box = draw.textbbox((0, 0), brand_text, font=brand_font)
     draw.text(
         (margin_x - b_box[0], (header_h - (b_box[3] - b_box[1])) // 2 - b_box[1]),
@@ -569,7 +569,7 @@ def run_batch(args: argparse.Namespace) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Render BOKEMON IPPON-style Oogiri share cards.")
+    parser = argparse.ArgumentParser(description="Render Oogiri yellow-black share cards.")
     parser.add_argument("--q", help="Question text")
     parser.add_argument("--a", help="Oogiri answer punchline")
     parser.add_argument("--model", default="", help="Optional model name shown at bottom-right of answer card")

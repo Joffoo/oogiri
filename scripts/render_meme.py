@@ -13,6 +13,8 @@ def make_oogiri_meme(image_path: str, punchline: str, output_path: str = None) -
     if not os.path.exists(image_path):
         raise FileNotFoundError(f"Image not found: {image_path}")
 
+    punchline = punchline.strip().rstrip("。！？.!?")
+
     if output_path is None:
         base, ext = os.path.splitext(image_path)
         output_path = f"{base}_oogiri{ext}"
